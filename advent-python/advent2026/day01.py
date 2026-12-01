@@ -8,7 +8,6 @@ with open("input-01.txt") as f:
 #Process and part 1
 counts: Counter = Counter(data)
 uniques: list[int] = list(set(data))
-
 uniques.sort(key = lambda x: counts[x])
 
 print(prod(uniques[-3:]))
