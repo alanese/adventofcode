@@ -42,18 +42,21 @@ print(sum(out_values))
 after_p1: dt.datetime = dt.datetime.now()
 
 #Part 2
-poss_values: set[int] = {0}
+seen_values: set[int] = {0}
+new_values: set[int] = {0}
+prev_new_values: set[int] = set()
 
-prev_size: int = -1
-while len(poss_values) != prev_size:
-    prev_size = len(poss_values)
-    next_values: set[int] = set()
-    for i in poss_values:
+while len(new_values) > 0:
+    prev_new_values = new_values
+    new_values = set()
+    for val in prev_new_values:
         for button in data:
-            next_values.add(handle_limit_button(i, button))
-    poss_values |= next_values
+            next_val: int = handle_limit_button(val, button)
+            if next_val not in seen_values:
+                seen_values.add(next_val)
+                new_values.add(next_val)
 
-print(sum(poss_values))
+print(sum(seen_values))
 end: dt.datetime = dt.datetime.now()
 
 print(f"Parse: {start - presetup}")
