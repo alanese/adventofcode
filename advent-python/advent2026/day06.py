@@ -47,6 +47,7 @@ for node, neighbor in connections.items():
         corner = node
         break
 
+#set up NW corner of grid
 adjacent: list[int] = list(connections[corner])
 grid: dict[tuple[int, int], int] = defaultdict(lambda: -1)
 grid[(0, 0)] = corner
@@ -99,7 +100,6 @@ x1, y1 = get_position(1, grid)
 #Shift grid so ID 1 is in the correct position
 dx: int = tx1 - x1
 dy: int = ty1 - y1
-
 grid = {(x+dx, y+dy): val for (x,y), val in grid.items()}
 target_grid: dict[tuple[int, int], int] = {}
 
@@ -119,7 +119,9 @@ for rotations in range(4):
 print(f"Part 2: {get_position(2026, target_grid)}")
 end: dt.datetime = dt.datetime.now()
 
+print()
 print(f"Read: {after_read - initial}")
 print(f"Setup: {after_parse - after_read}")
 print(f"Part 1: {after_p1 - after_parse}")
 print(f"Part 2: {end - after_p1}")
+print(f"Total: {end - initial}")
