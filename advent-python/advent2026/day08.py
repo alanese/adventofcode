@@ -1,12 +1,15 @@
 import datetime as dt
 import math
 
+#Find the smallest window such that sum(1..window) >= n
+#and difference between n and that sum
 def get_window_position(n: int) -> tuple[int, int]:
     root: float = (-0.5 + math.sqrt(0.25 + 2*n))
     window: int = math.ceil(root)
     window_top: int = (window * (window+1)) // 2
     return window, window_top-n
 
+#Find the element at index n of the password sequence seeded with start
 def get_value(n: int, start: str, cache: dict[int, str] = {}) -> str:
     if n < len(start):
         return start[n]
